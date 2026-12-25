@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>MAP Compliance Monitoring Project</h1>
+<h1>MAP Compliance Monitoring System</h1>
 
 <p>
   <strong>An industry-derived Minimum Advertised Price (MAP) compliance monitoring pipeline completed through ProITbridge training using modified project datasets—standardizing multi-currency seller pricing, evaluating LPP and promotional rules, storing results in MySQL, and generating draft Word warning notices per canonical seller.</strong>
