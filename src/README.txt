@@ -1,5 +1,5 @@
-MAP Compliance Project — Automatic Violation Letter Generation
-============================================================
+MAP Compliance Project — Automatic Draft Violation Letter Generation
+====================================================================
 
 WHAT THIS SCRIPT DOES
 ---------------------
@@ -10,8 +10,8 @@ WHAT THIS SCRIPT DOES
 - Generates one draft Word letter (.docx) per unique recipient.
 - Includes every violation record available for that recipient in the letter.
 - Produces letter_manifest.csv so you can trace each letter to the record count,
-  recipient, marketplaces, violation counts and dates.
-- Creates a ZIP archive containing all letters, the manifest and README.
+  recipient, marketplaces, violation counts, and observation dates.
+- Creates a ZIP archive containing all letters, the manifest, and README.txt.
 
 IMPORTANT
 ---------
@@ -19,37 +19,48 @@ The script creates drafts only. It does NOT email or send any notice. Review the
 recipient, data, legal/policy wording, and evidence before sending. Missing links
 and screenshots are reported as unavailable; the script does not invent them.
 
-HOW TO RUN (WINDOWS / JUPYTER NOTEBOOK)
----------------------------------------
-1. Download generate_all_map_violation_letters.py from this chat.
-2. Put the downloaded .py file in the folder where you run your Jupyter notebook.
-3. In a notebook cell, install the required packages:
+HOW TO RUN
+----------
+The generator script is already included in this repository at:
+  src/Python Script - Letter Generator.py
 
-   %pip install pandas sqlalchemy pymysql python-docx
+1. Install the required dependencies from the repository root:
 
-4. In a new notebook cell, run:
+   pip install -r requirements.txt
 
-   %run generate_all_map_violation_letters.py
+   (Or in a notebook cell: %pip install pandas sqlalchemy pymysql python-docx)
 
-5. Enter your MySQL username, password, host and port when prompted. Defaults are
-   username root, host localhost, and port 3306. Enter the same settings you use
-   for MySQL Workbench. Your password is hidden while you type and is not written
-   into the generated files.
+2. Run the script directly from the repository root:
 
-6. Wait while letters are generated. The script prints progress every 100 letters
-   and reports the final number of letters and violation records included.
+   python "src/Python Script - Letter Generator.py"
 
-OUTPUT
-------
-The script creates a new dated folder named similar to:
+   Or open and execute the runner notebook:
+     src/Violation Letter Generator.ipynb
+   (Works whether Jupyter is launched from the repository root or from src/.)
+
+3. Enter your MySQL username, password, host, and port when prompted. Defaults
+   are username root, host localhost, and port 3306. Your password is hidden
+   while you type and is not written into any generated files.
+
+4. Wait while letters are generated. The script prints progress and reports the
+   final number of letters and violation records included.
+
+OUTPUTS & PUBLIC REPOSITORY EXCLUSION
+-------------------------------------
+The script creates a new dated folder in the current working directory named
+similar to:
   MAP_Violation_Letters_20261010_123456/
 
 Inside it:
-  letters/             One DOCX draft per seller.
+  letters/             One DOCX draft per canonical seller.
   letter_manifest.csv  Index of recipients and counts per letter.
   README.txt           Summary and review cautions.
 
 A ZIP archive with the same dated name is saved next to that folder.
+
+All generated outputs (MAP_Violation_Letters_*/, outputs/letters/,
+outputs/letter_manifest.csv, and *.zip) are generated locally and intentionally
+excluded from public GitHub via .gitignore to protect client-derived records.
 
 GROUPING RULE
 -------------
