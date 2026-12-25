@@ -357,12 +357,13 @@ Verified dependencies in [`requirements.txt`](requirements.txt): `pandas`, `SQLA
 
 ---
 
-## MySQL Configuration
+## MySQL Database Setup
 
 1. Install and start **MySQL Server** locally (default `localhost:3306`).
-2. Create the database and empty 9-table schema using [`sql/schema_reference.sql`](sql/schema_reference.sql) (or [`sql/MAP project.sql`](sql/MAP%20project.sql) + [`sql/error.sql`](sql/error.sql)).
+2. Execute [`sql/schema_reference.sql`](sql/schema_reference.sql) to create the `map_compliance` database and all nine table definitions.
+3. Confirm that all nine tables have been created successfully before proceeding with the Python data-preparation workflow.
 
-*(Note: No `.env.example` is included because the existing scripts prompt interactively via `input()` and `getpass()` rather than reading environment variables.)*
+> **Note:** [`sql/MAP project.sql`](sql/MAP%20project.sql) and [`sql/error.sql`](sql/error.sql) are separate database creation and collation utility scripts; they do not replace the complete nine-table schema reference. *(No `.env.example` is included because the existing scripts prompt interactively via `input()` and `getpass()` rather than reading environment variables.)*
 
 ---
 
