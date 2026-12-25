@@ -1,0 +1,5 @@
+# Verified runtime dependencies used by notebooks and letter generator
+pandas
+SQLAlchemy
+PyMySQL
+python-docx
