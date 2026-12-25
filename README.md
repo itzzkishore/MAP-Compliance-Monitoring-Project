@@ -3,14 +3,14 @@
 <h1>MAP Compliance Monitoring Project</h1>
 
 <p>
-  <strong>An automated Minimum Advertised Price (MAP) compliance monitoring pipeline that standardizes multi-currency seller pricing, evaluates LPP and promotional rules, persists results in MySQL, and generates draft Word warning letters per standardized seller.</strong>
+  <strong>An industry-derived Minimum Advertised Price (MAP) compliance monitoring pipeline completed through ProITbridge training using modified project datasets—standardizing multi-currency seller pricing, evaluating LPP and promotional rules, storing results in MySQL, and generating draft Word warning notices per canonical seller.</strong>
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.10-0C203A?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10">
   <img src="https://img.shields.io/badge/pandas-Data_Pipeline-153052?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas">
   <img src="https://img.shields.io/badge/MySQL-map__compliance-0F766E?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
-  <img src="https://img.shields.io/badge/SQLAlchemy-PyMySQL-0D9488?style=for-the-badge" alt="SQLAlchemy and PyMySQL">
+  <img src="https://img.shields.io/badge/SQLAlchemy-PyMySQL-0D9488?style=for-the-badge&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy and PyMySQL">
   <img src="https://img.shields.io/badge/python--docx-Draft_Notices-334155?style=for-the-badge" alt="python-docx">
   <img src="https://img.shields.io/badge/FX_API-Frankfurter-D97706?style=for-the-badge" alt="Frankfurter FX API">
 </p>
@@ -29,21 +29,21 @@
 
 ---
 
-> **Public Repository Data &amp; Security Notice:** A repository audit identified client-derived records currently tracked in `sql/map_compliance_final.sql` (`45.66 MiB`, containing `INSERT INTO` rows), `outputs/letter_manifest.csv` (`100` seller entries), `outputs/letters/*.docx` (`100` draft notices), and sample rows/local paths in notebook outputs. **No hardcoded passwords or API keys were found.** Unless public distribution of these client-derived records is explicitly authorized, **keep this repository private** until approval is obtained. Removing tracked files from a future commit does **not** erase them from prior Git history. See [`docs/architecture_and_audit.md`](docs/architecture_and_audit.md) for the full audit table and remediation guidance.
+> **Project Provenance &amp; Data Notice:** This repository presents an **industry-derived MAP Compliance Monitoring implementation completed through ProITbridge training using modified project datasets**. It is shared strictly for technical portfolio demonstration—not as an original client deliverable or ProITbridge-endorsed product. Raw source datasets, SQL data dumps, generated seller-specific `.docx` notices, and recipient manifests are **intentionally excluded** from this public repository. Reproducing the pipeline locally requires obtaining authorized source datasets separately. See [`docs/architecture_and_audit.md`](docs/architecture_and_audit.md) for details.
 
 ---
 
 ## Project Overview
 
-The **MAP Compliance Monitoring Project** automates the analytics workflow for monitoring reseller prices against a client’s **Minimum Advertised Price (MAP)** and derived **Lowest Possible Price (LPP)** rules. It consolidates 15 dated seller snapshots, standardizes non-INR prices to **INR**, joins product/category/pricing/promotion/seller lookups, classifies violations, stores nine normalized tables in **MySQL (`map_compliance`)**, and produces **draft Word (`.docx`) warning letters** grouped by standardized (`homologated_name`) seller identity.
+The **MAP Compliance Monitoring Project** automates the analytics workflow for monitoring reseller prices against **Minimum Advertised Price (MAP)** and derived **Lowest Possible Price (LPP)** rules. It consolidates 15 dated seller snapshots, standardizes non-INR prices to **INR**, joins product/category/pricing/promotion/seller lookups, classifies violations, stores nine structured tables in **MySQL (`map_compliance`)**, and produces **draft Word (`.docx`) warning letters** grouped by standardized (`homologated_name`) seller identity.
 
-This repository covers **data preparation, monitoring, violation classification, MySQL validation, and draft letter generation**. It does **not** send emails automatically, suspend sellers, or run a scheduled production service.
+This repository covers **data preparation, monitoring, violation classification, MySQL schema/validation, and draft letter generation**. It does **not** send emails automatically, suspend sellers, or run a scheduled production service.
 
 ---
 
 ## Business Problem
 
-Across multiple marketplaces and regions, sellers advertise identical SKUs under inconsistent seller names and local currencies. Manually reconciling thousands of daily price snapshots against MAP/LPP rules and promotional discounts is slow, error-prone, and difficult to audit. This system provides a repeatable, auditable workflow that consolidates multi-marketplace observations into a structured database and prepares review-ready draft notices grouped per canonical seller.
+Across multiple marketplaces and regions, sellers advertise identical SKUs under inconsistent seller names and local currencies. Manually reconciling thousands of daily price snapshots against MAP/LPP rules and promotional discounts is slow, error-prone, and difficult to audit. This workflow provides a repeatable, auditable pipeline that consolidates multi-marketplace observations into a structured relational schema and prepares review-ready draft notices grouped per canonical seller.
 
 ---
 
@@ -67,13 +67,13 @@ Across multiple marketplaces and regions, sellers advertise identical SKUs under
     </td>
     <td width="50%" valign="top">
       <h3>MySQL Storage &amp; Validation</h3>
-      Persists all <strong>9 final tables</strong> in MySQL via SQLAlchemy + PyMySQL (avoiding Workbench UTF-8 CSV import issues) with standalone SQL validation scripts.
+      Persists all <strong>9 final tables</strong> in MySQL via SQLAlchemy + PyMySQL (avoiding Workbench UTF-8 CSV import issues) with standalone SQL validation scripts and a clean DDL schema reference.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <h3>Automated Draft Letter Generation</h3>
-      Generates <strong>100 formatted Word (<code>.docx</code>) draft notices</strong>—one per unique homologated seller—complete with <code>letter_manifest.csv</code>, summary <code>README.txt</code>, and ZIP archive.
+      Generates one formatted Word (<code>.docx</code>) draft notice per unique homologated seller locally, complete with <code>letter_manifest.csv</code>, summary <code>README.txt</code>, and ZIP archive.
     </td>
     <td width="50%" valign="top">
       <h3>Human-in-the-Loop Governance</h3>
@@ -95,7 +95,7 @@ flowchart LR
     classDef db fill:#153052,stroke:#14B8A6,color:#FFFFFF,stroke-width:1.5px
     classDef out fill:#ECFDF5,stroke:#047857,color:#064E3B,stroke-width:1.5px
 
-    A["Source Files<br/>XML / JSON / YAML / Excel / CSV"]:::src --> B["Python / pandas<br/>Data Preparation"]:::py
+    A["Authorized Source Files<br/>XML / JSON / YAML / Excel / CSV"]:::src --> B["Python / pandas<br/>Data Preparation"]:::py
     B --> C["Product &amp; Seller<br/>Mapping Tables"]:::py
     C --> D["Seller Price Consolidation<br/>15 Snapshots (147,900 Rows)"]:::py
     D --> E["Currency Standardization<br/>Frankfurter API → INR"]:::fx
@@ -103,14 +103,14 @@ flowchart LR
     F --> G["Violation Classification<br/>LPP / Promo / Both / Not Eval"]:::rule
     G --> H[("MySQL Database<br/>map_compliance (9 Tables)")]:::db
     H --> I["Draft Letter Generator<br/>python-docx + SQLAlchemy"]:::py
-    I --> J["100 DOCX Drafts<br/>+ Manifest + ZIP"]:::out
+    I --> J["Local Outputs (Git-Excluded)<br/>DOCX Drafts + Manifest + ZIP"]:::out
 ```
 
 ---
 
 ## Data Sources and Preparation
 
-1. **Product &amp; Pricing Reference Files:** Client-provided XML, JSON, YAML, and Excel/CSV sources cleaned into SKU, Product Line (PL), Category Mapping, Price List (MAP/LPP), Promotion, and Seller Mapping lookup tables.
+1. **Product &amp; Pricing Reference Files:** Modified training XML, JSON, YAML, and Excel/CSV sources cleaned into SKU, Product Line (PL), Category Mapping, Price List (MAP/LPP), Promotion, and Seller Mapping lookup tables.
 2. **Seller Snapshots:** **15 dated daily seller CSV files** covering **21–30 December 2025** and **1–5 January 2026** (no file was supplied for 31 December 2025). The collection date (`Last time collected` / `Collection_date`) is derived from each snapshot filename.
 3. **Data Hygiene:** Duplicate PL+SKU keys checked (`0` duplicates in PL, Category Mapping, Price List, and Promotion tables), generic `"seller"` placeholder excluded from seller mapping, and unmatched promotion records (`4` entries) removed.
 
@@ -118,7 +118,7 @@ flowchart LR
 
 ## Nine Database Tables
 
-Database: `map_compliance` (MySQL). **Row counts below represent the verified project run, not a live database.**
+Database: `map_compliance` (MySQL). **Row counts below represent the verified project run on the training dataset, not a live database.**
 
 | # | Table Name | Preparation Summary | Verified Rows |
 | :-: | --- | --- | ---: |
@@ -144,7 +144,7 @@ Database: `map_compliance` (MySQL). **Row counts below represent the verified pr
 
 ## Currency Standardization
 
-The source data dictionary described `Advertised_price` in USD, while MAP and LPP were calculated in INR. Consistent with project mentor guidance to standardize on a single currency, all comparisons use **INR**.
+The source data dictionary described `Advertised_price` in USD, while MAP and LPP were calculated in INR. Consistent with project guidance to standardize on a single currency, all comparisons use **INR**.
 
 The original `Advertised_price` is preserved inside `seller_table`, and four columns are added:
 - `Currency`
@@ -245,7 +245,7 @@ Standalone validation scripts under `sql/`:
 | --- | --- |
 | [`sql/MAP project.sql`](sql/MAP%20project.sql) | Creates and selects the `map_compliance` database |
 | [`sql/error.sql`](sql/error.sql) | Configures `utf8mb4` / `utf8mb4_unicode_ci` collation |
-| [`sql/schema_reference.sql`](sql/schema_reference.sql) | Clean DDL-only definitions for all 9 tables (no client data) |
+| [`sql/schema_reference.sql`](sql/schema_reference.sql) | Clean DDL-only definitions for all 9 tables (no data rows) |
 | [`sql/Violation Type.sql`](sql/Violation%20Type.sql) | Aggregates `price_monitoring_table` counts by `Violation_Type` |
 | [`sql/Violation check.sql`](sql/Violation%20check.sql) | Aggregates `violation_table` counts by `Violation_Type` |
 | [`sql/Invalid violation record.sql`](sql/Invalid%20violation%20record.sql) | Checks for invalid `No violation` or null `Violation_date` rows in `violation_table` |
@@ -259,14 +259,14 @@ Script: [`src/Python Script - Letter Generator.py`](src/Python%20Script%20-%20Le
 
 - Connects interactively to `map_compliance` using `input()` and hidden `getpass()` password entry (no credentials stored in source code or written to output files).
 - Reads `violation_table`, groups rows by `homologated_name` (falling back to `seller_name` if missing), and generates **one formatted `.docx` draft per unique recipient** containing all recorded violations for that seller.
-- Exports `letter_manifest.csv`, a summary `README.txt`, and a timestamped ZIP archive of the output directory.
+- Exports `letter_manifest.csv`, a summary `README.txt`, and a timestamped ZIP archive **locally** (excluded from GitHub).
 - **Drafts only:** flags missing `Screenshot` / `Live_link` values transparently and **does not email or send notices automatically**.
 
 ---
 
 ## Results and Statistics
 
-*Verified project run (10 October 2026); all totals reconcile across Python, MySQL, and `letter_manifest.csv`.*
+*Verified project run on the modified training dataset (10 October 2026); all totals reconcile across Python and MySQL.*
 
 ### `price_monitoring_table` — 147,900 Rows
 
@@ -288,15 +288,14 @@ Script: [`src/Python Script - Letter Generator.py`](src/Python%20Script%20-%20Le
 | Both | 638 | 5.12% |
 | **Total** | **12,456** | **100.00%** |
 
-### Draft Letter Generation Summary
+### Draft Letter Generation Summary *(Generated Locally, Excluded from GitHub)*
 
 | Metric | Value |
 | --- | ---: |
 | Violation records processed | 12,456 |
 | Unique canonical recipients | 100 |
-| Draft Word (`.docx`) letters generated | 100 |
+| Draft Word (`.docx`) letters generated locally | 100 |
 | Violation records included across letters | 12,456 |
-| Observation date window | `2025-12-21` to `2026-01-05` |
 | Emails sent automatically | **0** |
 
 *All letters are drafts requiring human verification before external use.*
@@ -311,14 +310,12 @@ Script: [`src/Python Script - Letter Generator.py`](src/Python%20Script%20-%20Le
 ```text
 MAP-Compliance-Monitoring-Project/
 ├── docs/
-│   ├── MAP_Project_Documentation.docx      # Full project documentation (Word)
-│   └── architecture_and_audit.md           # Schema details & public security audit
+│   ├── MAP_Project_Documentation.docx      # Technical project documentation (Word)
+│   └── architecture_and_audit.md           # Schema details & sanitization notes
 ├── notebooks/
-│   └── Final MAP Notebook.ipynb            # Joins, classification & MySQL loading
+│   └── Final MAP Notebook.ipynb            # Joins, classification & MySQL loading (outputs cleared)
 ├── outputs/
-│   ├── README.txt                          # Draft generation run summary
-│   ├── letter_manifest.csv                 # ⚠️ Client-derived seller index (audit flagged)
-│   └── letters/                            # ⚠️ 100 draft DOCX notices (audit flagged)
+│   └── README.txt                          # Local output notes (generated letters/manifest excluded)
 ├── sql/
 │   ├── schema_reference.sql                # Clean DDL-only schema (no data rows)
 │   ├── MAP project.sql                     # Database creation
@@ -326,11 +323,10 @@ MAP-Compliance-Monitoring-Project/
 │   ├── Violation Type.sql                  # Monitoring classification summary
 │   ├── Violation check.sql                 # Violation breakdown query
 │   ├── Invalid violation record.sql        # Integrity check query
-│   ├── Retrieve 1 violation.sql            # Sample record query
-│   └── map_compliance_final.sql            # ⚠️ 45.66 MiB data dump (audit flagged)
+│   └── Retrieve 1 violation.sql            # Sample record query
 ├── src/
 │   ├── Python Script - Letter Generator.py # Automated DOCX notice generator
-│   ├── Violation Letter Generator.ipynb    # Notebook runner
+│   ├── Violation Letter Generator.ipynb    # Notebook runner (outputs cleared)
 │   └── README.txt                          # Letter generator usage guide
 ├── requirements.txt                        # Verified Python dependencies
 ├── .gitignore
@@ -364,12 +360,7 @@ Verified dependencies in [`requirements.txt`](requirements.txt): `pandas`, `SQLA
 ## MySQL Configuration
 
 1. Install and start **MySQL Server** locally (default `localhost:3306`).
-2. Create the database with UTF-8 collation using [`sql/MAP project.sql`](sql/MAP%20project.sql) and [`sql/error.sql`](sql/error.sql):
-   ```sql
-   CREATE DATABASE IF NOT EXISTS map_compliance;
-   ALTER DATABASE map_compliance CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-3. To create the **empty 9-table schema** without loading client-derived rows, run [`sql/schema_reference.sql`](sql/schema_reference.sql).
+2. Create the database and empty 9-table schema using [`sql/schema_reference.sql`](sql/schema_reference.sql) (or [`sql/MAP project.sql`](sql/MAP%20project.sql) + [`sql/error.sql`](sql/error.sql)).
 
 *(Note: No `.env.example` is included because the existing scripts prompt interactively via `input()` and `getpass()` rather than reading environment variables.)*
 
@@ -377,7 +368,7 @@ Verified dependencies in [`requirements.txt`](requirements.txt): `pandas`, `SQLA
 
 ## Running the Notebook
 
-1. Place your authorized intermediate/cleaned CSV tables (`seller_table.csv`, `PL TABLE.csv`, `category_mapping_table.csv`, `price_list_table.csv`, `promotion table.csv`, `Seller Mapping Table.csv`, etc.) in the working directory expected by the notebook.
+1. Obtain authorized intermediate/cleaned CSV tables (`seller_table.csv`, `PL TABLE.csv`, `category_mapping_table.csv`, `price_list_table.csv`, `promotion table.csv`, `Seller Mapping Table.csv`, etc.) separately—they are not included in this repository.
 2. Open and execute [`notebooks/Final MAP Notebook.ipynb`](notebooks/Final%20MAP%20Notebook.ipynb) cell by cell.
 3. Enter your MySQL credentials when prompted (hidden password input).
 4. Verify the final row counts and classifications using [`sql/Violation Type.sql`](sql/Violation%20Type.sql), [`sql/Violation check.sql`](sql/Violation%20check.sql), and [`sql/Invalid violation record.sql`](sql/Invalid%20violation%20record.sql).
@@ -392,7 +383,7 @@ Run [`src/Violation Letter Generator.ipynb`](src/Violation%20Letter%20Generator.
 python "src/Python Script - Letter Generator.py"
 ```
 
-When prompted, enter your MySQL username (default `root`), password (hidden), host (default `localhost`), and port (default `3306`). Outputs are written to a timestamped folder `MAP_Violation_Letters_YYYYMMDD_HHMMSS/` containing `letters/`, `letter_manifest.csv`, `README.txt`, plus a companion `.zip` archive.
+When prompted, enter your MySQL username (default `root`), password (hidden), host (default `localhost`), and port (default `3306`). Draft letters, `letter_manifest.csv`, `README.txt`, and a `.zip` archive are created locally inside `MAP_Violation_Letters_YYYYMMDD_HHMMSS/` (excluded from Git).
 
 ---
 

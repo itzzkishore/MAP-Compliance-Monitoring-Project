@@ -1,14 +1,20 @@
-MAP VIOLATION LETTER GENERATION SUMMARY
+MAP VIOLATION LETTER OUTPUTS DIRECTORY
 ========================================
 
-Database table: map_compliance.violation_table
-Generation date: 2026-10-10
-Violation records included: 12,456
-Unique recipients / letters generated: 100
-Word documents folder: letters/
-Recipient index: letter_manifest.csv
+This directory is reserved for locally generated draft warning letters and
+recipient manifests produced by:
+  src/Python Script - Letter Generator.py
 
-Grouping rule: one document per homologated seller name; marketplace seller-name variations mapped to the same homologated name are grouped into the same letter.
-Each letter includes all violation records available for that seller in the source violation_table. Repeated observations are preserved.
-These are drafts only. The script does not email or send letters. A human reviewer must confirm recipient identity, applicable rules, and evidence before sending.
-Missing live links/screenshots remain identified as unavailable in the source data and should be checked before sending.
+IMPORTANT NOTES
+---------------
+- Draft letters and `letter_manifest.csv` are generated locally from an
+  authorized `map_compliance.violation_table` MySQL database.
+- Real seller-specific `.docx` notices, `letter_manifest.csv`, and ZIP
+  archives are intentionally excluded from GitHub to protect client-derived
+  pricing and seller records.
+- The letter generator creates one draft Word document (`.docx`) per unique
+  canonical seller identity (`homologated_name`, falling back to `seller_name`).
+- Generated notices are DRAFTS ONLY and require human verification of
+  recipient identity, pricing policy, and supporting evidence before any
+  external use.
+- No emails are automatically sent by this project.

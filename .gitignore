@@ -5,9 +5,6 @@ __pycache__/
 *.so
 
 # Virtual environments
-.env
-.env.*
-!.env.example
 .venv/
 venv/
 env/
@@ -15,17 +12,27 @@ ENV/
 env.bak/
 venv.bak/
 
-# Raw client-provided source datasets and exports (never commit publicly)
+# Environment variables, credentials, and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+secrets.*
+credentials.*
+.pypirc
+
+# Raw client-provided source datasets and intermediate CSV/Excel exports
 *.csv
 *.xlsx
 *.xls
 *.xlsm
 *.xml
-*.json
 *.yaml
 *.yml
 
-# Database dumps and backups containing client-derived data
+# Specific database dumps, backups, and local SQLite files
 sql/map_compliance_final.sql
 *_dump*.sql
 *_backup*.sql
@@ -36,21 +43,11 @@ sql/map_compliance_final.sql
 *.sqlite
 *.sqlite3
 
-# Generated draft letters, manifests, and archives containing seller/pricing data
+# Generated seller-specific draft letters, manifests, and ZIP archives
 outputs/letters/
 outputs/letter_manifest.csv
 MAP_Violation_Letters_*/
-*.docx
-!docs/MAP_Project_Documentation.docx
 *.zip
-
-# Credentials, secrets, and keys
-*.pem
-*.key
-*.pfx
-secrets.*
-credentials.*
-.pypirc
 
 # Jupyter temporary files
 .ipynb_checkpoints/
@@ -65,7 +62,7 @@ Thumbs.db
 .cursorignore
 .cursorindexingignore
 
-# Logs and temporary outputs
+# Logs and build artifacts
 *.log
 *.tmp
 dist/
